@@ -10,7 +10,7 @@
             --accent: #00e5b3;
             --accent-glow: rgba(0, 229, 179, 0.35);
             --bg-dark: #04080a;
-            --card-bg: rgba(9, 15, 18, 0.72);
+            --card-bg: rgba(9, 15, 18, 0.78);
             --border-subtle: rgba(255, 255, 255, 0.09);
             --text-main: #f4f8f7;
             --text-muted: #8fa3aa;
@@ -35,13 +35,15 @@
             overflow-x: hidden;
         }
 
-        /* Sabit Arka Plan Görseli */
-        .bg-image {
+        /* Görselsiz Lüks Arka Plan */
+        .bg-grid {
             position: fixed;
             inset: 0;
-            background: url('1797958394713.jpg') center/cover no-repeat;
-            opacity: 0.14;
-            filter: contrast(1.12) brightness(0.75);
+            background-image:
+                linear-gradient(rgba(0, 229, 179, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 179, 0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(circle at 50% 25%, #000 15%, transparent 80%);
             z-index: -2;
             pointer-events: none;
         }
@@ -49,7 +51,10 @@
         .bg-overlay {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at 50% 15%, rgba(0, 229, 179, 0.11) 0%, rgba(4, 8, 10, 0.94) 68%);
+            background:
+                radial-gradient(circle at 50% 10%, rgba(0, 229, 179, 0.16) 0%, transparent 52%),
+                radial-gradient(circle at 85% 75%, rgba(0, 140, 120, 0.1) 0%, transparent 45%),
+                linear-gradient(180deg, #04080a 0%, #060d10 100%);
             z-index: -1;
             pointer-events: none;
         }
@@ -64,8 +69,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: linear-gradient(to bottom, rgba(4, 8, 10, 0.92), transparent);
-            backdrop-filter: blur(6px);
+            background: linear-gradient(to bottom, rgba(4, 8, 10, 0.94), transparent);
+            backdrop-filter: blur(8px);
             z-index: 100;
         }
 
@@ -117,10 +122,10 @@
             box-shadow: 0 0 16px var(--accent-glow);
         }
 
-        /* Lüks Hero / Giriş Bölümü */
+        /* Hero / Giriş Bölümü */
         .hero {
-            padding: 120px 20px 55px;
-            max-width: 960px;
+            padding: 124px 20px 44px;
+            max-width: 900px;
             margin: 0 auto;
             text-align: center;
         }
@@ -152,16 +157,16 @@
         }
 
         .aurora-logo {
-            width: 70px;
-            height: 70px;
+            width: 74px;
+            height: 74px;
             margin: 0 auto 14px;
             display: block;
-            filter: drop-shadow(0 0 22px rgba(0, 229, 179, 0.45));
+            filter: drop-shadow(0 0 24px rgba(0, 229, 179, 0.5));
         }
 
         .brand-title {
             font-family: 'Chakra Petch', sans-serif;
-            font-size: clamp(38px, 7vw, 62px);
+            font-size: clamp(38px, 7vw, 64px);
             font-weight: 700;
             font-style: italic;
             letter-spacing: 4px;
@@ -172,16 +177,16 @@
 
         .brand-title span {
             color: var(--accent);
-            text-shadow: 0 0 30px rgba(0, 229, 179, 0.35);
+            text-shadow: 0 0 32px rgba(0, 229, 179, 0.4);
         }
 
         .hero-statement {
             max-width: 700px;
-            margin: 0 auto 30px;
+            margin: 0 auto;
             font-size: clamp(15px, 2vw, 18px);
             font-weight: 300;
             color: #c9d8dc;
-            line-height: 1.7;
+            line-height: 1.75;
         }
 
         .hero-statement strong {
@@ -189,34 +194,17 @@
             font-weight: 600;
         }
 
-        /* Banner Çerçevesi */
-        .hero-banner-frame {
-            max-width: 860px;
-            margin: 0 auto 28px;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 35px rgba(0, 229, 179, 0.08);
-            position: relative;
-        }
-
-        .hero-banner-frame img {
-            width: 100%;
-            display: block;
-            object-fit: cover;
-        }
-
         /* Ana Kapsayıcı */
         .container {
             width: 100%;
             max-width: 860px;
             margin: 0 auto;
-            padding: 0 20px 70px;
+            padding: 0 20px 72px;
         }
 
         /* ELITE & ACADEMY Uyarı Kutusu */
         .notice-banner {
-            background: linear-gradient(135deg, rgba(0, 229, 179, 0.09), rgba(9, 15, 18, 0.85));
+            background: linear-gradient(135deg, rgba(0, 229, 179, 0.1), rgba(9, 15, 18, 0.88));
             border: 1px solid rgba(0, 229, 179, 0.38);
             border-left: 4px solid var(--accent);
             border-radius: 12px;
@@ -234,7 +222,7 @@
             letter-spacing: 0.6px;
         }
 
-        /* Lüks Cam Kartlar */
+        /* Cam Kartlar */
         .card {
             background: var(--card-bg);
             border: 1px solid var(--border-subtle);
@@ -242,7 +230,7 @@
             padding: 28px;
             backdrop-filter: blur(14px);
             margin-bottom: 22px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
             transition: border-color 0.25s ease;
         }
 
@@ -445,7 +433,7 @@
             margin-top: 24px;
             text-align: center;
             padding: 20px;
-            background: rgba(9, 15, 18, 0.68);
+            background: rgba(9, 15, 18, 0.72);
             border: 1px dashed rgba(0, 229, 179, 0.3);
             border-radius: 12px;
             font-size: 14px;
@@ -478,7 +466,7 @@
 </head>
 <body>
 
-    <div class="bg-image"></div>
+    <div class="bg-grid"></div>
     <div class="bg-overlay"></div>
 
     <!-- Üst Çubuk -->
@@ -491,7 +479,7 @@
         </div>
     </header>
 
-    <!-- Lüks Giriş & Tanıtım Bölümü -->
+    <!-- Giriş & Tanıtım Bölümü -->
     <section class="hero">
         <div class="hero-badge" id="heroBadge">RE STRIKE • İLK TÜRK ESPOR TAKIMI</div>
         <svg class="aurora-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -502,11 +490,6 @@
         <p class="hero-statement" id="heroStatement">
             <strong>Re Strike'ın ilk Türk espor takımı</strong> olmanın gururunu yaşıyoruz. Disiplin, vizyon ve rekabetçi ruhla zirveye oynuyoruz.
         </p>
-
-        <!-- Senin Yüklediğin Banner Görseli -->
-        <div class="hero-banner-frame">
-            <img src="banner.jpg" alt="Aurora Gaming Re Strike Banner">
-        </div>
     </section>
 
     <!-- Başvuru Formu -->
