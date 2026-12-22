@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURORA GAMING | Re Strike Esports</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #00e5b3;
+            --accent-glow: rgba(0, 229, 179, 0.35);
+            --bg-dark: #04080a;
+            --card-bg: rgba(9, 15, 18, 0.72);
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --text-main: #f4f8f7;
+            --text-muted: #8fa3aa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Sabit Arka Plan Görseli */
+        .bg-image {
+            position: fixed;
+            inset: 0;
+            background: url('banner.jpg') center/cover no-repeat;
+            opacity: 0.14;
+            filter: contrast(1.12) brightness(0.75);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 15%, rgba(0, 229, 179, 0.11) 0%, rgba(4, 8, 10, 0.94) 68%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Üst Navigasyon & Dil Seçici */
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(4, 8, 10, 0.92), transparent);
+            backdrop-filter: blur(6px);
+            z-index: 100;
+        }
+
+        .top-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            font-style: italic;
+            font-size: 18px;
+            letter-spacing: 2px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .top-brand span {
+            color: var(--accent);
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 6px;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #b8c9cf;
+            padding: 6px 13px;
+            border-radius: 6px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .lang-btn:hover {
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            color: #04080a;
+            border-color: var(--accent);
+            box-shadow: 0 0 16px var(--accent-glow);
+        }
+
+        /* Lüks Hero / Giriş Bölümü */
+        .hero {
+            padding: 120px 20px 55px;
+            max-width: 960px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(0, 229, 179, 0.45);
+            background: rgba(0, 229, 179, 0.08);
+            color: var(--accent);
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .aurora-logo {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 14px;
+            display: block;
+            filter: drop-shadow(0 0 22px rgba(0, 229, 179, 0.45));
+        }
+
+        .brand-title {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: clamp(38px, 7vw, 62px);
+            font-weight: 700;
+            font-style: italic;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            line-height: 1.05;
+            margin-bottom: 16px;
+        }
+
+        .brand-title span {
+            color: var(--accent);
+            text-shadow: 0 0 30px rgba(0, 229, 179, 0.35);
+        }
+
+        .hero-statement {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: clamp(15px, 2vw, 18px);
+            font-weight: 300;
+            color: #c9d8dc;
+            line-height: 1.7;
+        }
+
+        .hero-statement strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Banner Çerçevesi */
+        .hero-banner-frame {
+            max-width: 860px;
+            margin: 0 auto 28px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 35px rgba(0, 229, 179, 0.08);
+            position: relative;
+        }
+
+        .hero-banner-frame img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Ana Kapsayıcı */
+        .container {
+            width: 100%;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 20px 70px;
+        }
+
+        /* ELITE & ACADEMY Uyarı Kutusu */
+        .notice-banner {
+            background: linear-gradient(135deg, rgba(0, 229, 179, 0.09), rgba(9, 15, 18, 0.85));
+            border: 1px solid rgba(0, 229, 179, 0.38);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 26px;
+            color: #dcebe7;
+            font-size: 14px;
+            line-height: 1.6;
+            backdrop-filter: blur(10px);
+        }
+
+        .notice-banner strong {
+            color: var(--accent);
+            font-family: 'Chakra Petch', sans-serif;
+            letter-spacing: 0.6px;
+        }
+
+        /* Lüks Cam Kartlar */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 28px;
+            backdrop-filter: blur(14px);
+            margin-bottom: 22px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+            transition: border-color 0.25s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 229, 179, 0.25);
+        }
+
+        .section-title {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 16px;
+        }
+
+        .input-field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .input-field label {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.3px;
+            color: #9cb2b9;
+            text-transform: uppercase;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-field input,
+        .input-field select,
+        .input-field textarea {
+            width: 100%;
+            background: rgba(4, 8, 10, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 12px 14px;
+            color: #fff;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .input-field textarea {
+            font-family: 'Inter', sans-serif;
+            min-height: 115px;
+            resize: vertical;
+            line-height: 1.55;
+        }
+
+        .input-field input.with-suffix {
+            padding-right: 54px;
+        }
+
+        .input-suffix {
+            position: absolute;
+            right: 14px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            pointer-events: none;
+        }
+
+        .input-field input:focus,
+        .input-field select:focus,
+        .input-field textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 229, 179, 0.12);
+        }
+
+        .helper-text {
+            font-size: 12px;
+            color: #748b94;
+            margin-top: 10px;
+        }
+
+        /* Rol Seçimi (Tek Seçim) */
+        .roles-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .role-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: rgba(4, 8, 10, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 14px 18px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+
+        .role-item:hover {
+            border-color: rgba(0, 229, 179, 0.45);
+            background: rgba(0, 229, 179, 0.05);
+            transform: translateX(3px);
+        }
+
+        .role-name {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+        }
+
+        .role-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .role-radio {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            border: 2px solid rgba(0, 229, 179, 0.5);
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .role-radio:checked {
+            background: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        .role-radio:checked::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #04080a;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Gönder Butonu */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #00e5b3, #00c49a);
+            color: #04080a;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 25px rgba(0, 229, 179, 0.2);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(0, 229, 179, 0.4);
+        }
+
+        /* Telegram Bilgi Kutusu */
+        .tg-contact-box {
+            margin-top: 24px;
+            text-align: center;
+            padding: 20px;
+            background: rgba(9, 15, 18, 0.68);
+            border: 1px dashed rgba(0, 229, 179, 0.3);
+            border-radius: 12px;
+            font-size: 14px;
+            color: #b9cdd3;
+            line-height: 1.6;
+        }
+
+        .tg-link {
+            display: inline-block;
+            margin-top: 8px;
+            color: var(--accent);
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-decoration: none;
+            padding: 6px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 229, 179, 0.35);
+            background: rgba(0, 229, 179, 0.08);
+            transition: all 0.2s ease;
+        }
+
+        .tg-link:hover {
+            background: var(--accent);
+            color: #04080a;
+            box-shadow: 0 0 18px var(--accent-glow);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-image"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- Üst Çubuk -->
+    <header class="topbar">
+        <a href="#" class="top-brand">AURORA <span>RS</span></a>
+        <div class="lang-switcher">
+            <button type="button" class="lang-btn active" onclick="setLanguage('tr', this)">TR</button>
+            <button type="button" class="lang-btn" onclick="setLanguage('en', this)">EN</button>
+            <button type="button" class="lang-btn" onclick="setLanguage('ru', this)">RU</button>
+        </div>
+    </header>
+
+    <!-- Lüks Giriş & Tanıtım Bölümü -->
+    <section class="hero">
+        <div class="hero-badge" id="heroBadge">RE STRIKE • İLK TÜRK ESPOR TAKIMI</div>
+        <svg class="aurora-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 8L88 86H71L50 40L29 86H12L50 8Z" fill="#00E5B3"/>
+            <path d="M35 64H65L59 76H41L35 64Z" fill="#FFFFFF"/>
+        </svg>
+        <h1 class="brand-title">AURORA <span>GAMING</span></h1>
+        <p class="hero-statement" id="heroStatement">
+            <strong>Re Strike'ın ilk Türk espor takımı</strong> olmanın gururunu yaşıyoruz. Disiplin, vizyon ve rekabetçi ruhla zirveye oynuyoruz.
+        </p>
+
+        <!-- Senin Yüklediğin Banner Görseli -->
+        <div class="hero-banner-frame">
+            <img src="banner.jpg" alt="Aurora Gaming Re Strike Banner">
+        </div>
+    </section>
+
+    <!-- Başvuru Formu -->
+    <main class="container">
+        <div class="notice-banner" id="teamNotice">
+            <strong>UYARI:</strong> Başvurunuzdaki istatistikler ve rol tercihiniz değerlendirilip
+            <strong>AURORA GAMING ELITE</strong> veya <strong>AURORA GAMING ACADEMY</strong> takımlarından birine katılabileceksiniz.
+        </div>
+
+        <form id="playerForm" action="https://formsubmit.co/ahmedaksyef61@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Aurora Gaming - Yeni Oyuncu Başvurusu">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="Dil" id="hiddenLang" value="TR">
+
+            <!-- Oyuncu & İletişim -->
+            <div class="card">
+                <h2 class="section-title" id="profileTitle">İLETİŞİM & PROFİL</h2>
+                <div class="grid-2">
+                    <div class="input-field">
+                        <label for="contact" id="lbl_contact">E-POSTA VEYA TELEGRAM:</label>
+                        <input type="text" id="contact" name="İletişim" required maxlength="80" placeholder="ornek@mail.com veya @kullaniciadi">
+                    </div>
+                    <div class="input-field">
+                        <label for="age" id="lbl_age">YAŞ:</label>
+                        <input type="text" id="age" name="Yaş" required maxlength="2" oninput="onlyNumbers(this, 2)" placeholder="16 - 45">
+                    </div>
+                    <div class="input-field">
+                        <label for="country" id="lbl_country">ÜLKE / BÖLGE:</label>
+                        <select id="country" name="Ülke / Bölge" required>
+                            <option value="Türkiye">Türkiye</option>
+                            <option value="Rusya">Rusya / Россия</option>
+                            <option value="Almanya">Almanya / Germany</option>
+                            <option value="İngiltere">Birleşik Krallık / UK</option>
+                            <option value="Ukrayna">Ukrayna / Україна</option>
+                            <option value="Kazakistan">Kazakistan / Казахстан</option>
+                            <option value="Diğer">Diğer / Other</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- İstatistikler -->
+            <div class="card">
+                <h2 class="section-title" id="statsTitle">OYUNCU İSTATİSTİKLERİ</h2>
+                <div class="stats-grid">
+                    <div class="input-field">
+                        <label for="id" id="lbl_id">ID:</label>
+                        <input type="text" id="id" name="Oyun ID" required maxlength="15" oninput="onlyNumbers(this, 15)" placeholder="Örn: 12345678">
+                    </div>
+                    <div class="input-field">
+                        <label for="kills" id="lbl_kills">ÖLDÜRMELER:</label>
+                        <input type="text" id="kills" name="Öldürmeler" required maxlength="7" oninput="onlyNumbers(this, 7); autoCalcKD();" placeholder="Max 7 rakam">
+                    </div>
+                    <div class="input-field">
+                        <label for="deaths" id="lbl_deaths">ÖLÜMLER:</label>
+                        <input type="text" id="deaths" name="Ölümler" required maxlength="7" oninput="onlyNumbers(this, 7); autoCalcKD();" placeholder="Max 7 rakam">
+                    </div>
+                    <div class="input-field">
+                        <label for="kd" id="lbl_kd">KD (OTO):</label>
+                        <input type="text" id="kd" name="KD" required maxlength="5" oninput="onlyDecimal(this)" placeholder="Örn: 1.35">
+                    </div>
+                    <div class="input-field">
+                        <label for="assists" id="lbl_assists">ASİSTLER:</label>
+                        <input type="text" id="assists" name="Asistler" required maxlength="7" oninput="onlyNumbers(this, 7)" placeholder="Max 7 rakam">
+                    </div>
+                    <div class="input-field">
+                        <label for="winrate" id="lbl_winrate">GALİBİYET ORANI:</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="winrate" name="Galibiyet Oranı (%)" class="with-suffix" required maxlength="3" oninput="limitPercent(this)" placeholder="0 - 100">
+                            <span class="input-suffix">%</span>
+                        </div>
+                    </div>
+                    <div class="input-field">
+                        <label for="matches" id="lbl_matches">OYNANAN MAÇLAR:</label>
+                        <input type="text" id="matches" name="Oynanan Maçlar" required maxlength="7" oninput="onlyNumbers(this, 7)" placeholder="Max 7 rakam">
+                    </div>
+                    <div class="input-field">
+                        <label for="playtime" id="lbl_playtime">OYNAMA SÜRESİ:</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="playtime" name="Oynama Süresi (Saat)" class="with-suffix" required maxlength="7" oninput="onlyNumbers(this, 7)" placeholder="Max 7 rakam">
+                            <span class="input-suffix" id="hourSuffix">saat</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="helper-text" id="kdHint">Öldürme ve ölüm girildiğinde K/D otomatik hesaplanır; istersen elle güncelleyebilirsin.</p>
+            </div>
+
+            <!-- Takıma Katkı -->
+            <div class="card">
+                <h2 class="section-title" id="contribTitle">TAKIMA NE VEREBİLİRSİN?</h2>
+                <div class="input-field">
+                    <label for="contribution" id="lbl_contrib">KATKI / DENEYİM / ANTRENMAN SAATLERİ:</label>
+                    <textarea id="contribution" name="Takıma Katkı & Deneyim" required maxlength="600" placeholder="Oyun içi disiplinin, iletişim becerin, turnuva geçmişin ve takıma katabileceklerin..."></textarea>
+                </div>
+            </div>
+
+            <!-- Rol Seçimi -->
+            <div class="card">
+                <h2 class="section-title" id="rolesTitle">ROL SEÇİMİ (1 ROL SEÇİN)</h2>
+                <div class="roles-list" id="rolesContainer"></div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">BAŞVURUYU GÖNDER</button>
+        </form>
+
+        <!-- Detaylı Sorular İçin Telegram Bilgisi -->
+        <div class="tg-contact-box">
+            <p id="tgInfoText">Detaylı soru ve görüşmeler için Telegram üzerinden ulaşabilirsiniz:</p>
+            <a href="https://t.me/RS_Ef61" target="_blank" rel="noopener noreferrer" class="tg-link">@RS_Ef61</a>
+        </div>
+    </main>
+
+    <script>
+        const translations = {
+            tr: {
+                heroBadge: "RE STRIKE • İLK TÜRK ESPOR TAKIMI",
+                heroStatement: "<strong>Re Strike'ın ilk Türk espor takımı</strong> olmanın gururunu yaşıyoruz. Disiplin, vizyon ve rekabetçi ruhla zirveye oynuyoruz.",
+                teamNotice: "<strong>UYARI:</strong> Başvurunuzdaki istatistikler ve rol tercihiniz değerlendirilip <strong>AURORA GAMING ELITE</strong> veya <strong>AURORA GAMING ACADEMY</strong> takımlarından birine katılabileceksiniz.",
+                profileTitle: "İLETİŞİM & PROFİL",
+                statsTitle: "OYUNCU İSTATİSTİKLERİ",
+                contribTitle: "TAKIMA NE VEREBİLİRSİN?",
+                rolesTitle: "ROL SEÇİMİ (1 ROL SEÇİN)",
+                submitBtn: "BAŞVURUYU GÖNDER",
+                hourSuffix: "saat",
+                kdHint: "Öldürme ve ölüm girildiğinde K/D otomatik hesaplanır; istersen elle güncelleyebilirsin.",
+                tgInfoText: "Detaylı soru ve görüşmeler için Telegram üzerinden ulaşabilirsiniz:",
+                labels: {
+                    contact: "E-POSTA VEYA TELEGRAM:",
+                    age: "YAŞ:",
+                    country: "ÜLKE / BÖLGE:",
+                    id: "ID:",
+                    kills: "ÖLDÜRMELER:",
+                    deaths: "ÖLÜMLER:",
+                    kd: "KD (OTO):",
+                    assists: "ASİSTLER:",
+                    winrate: "GALİBİYET ORANI:",
+                    matches: "OYNANAN MAÇLAR:",
+                    playtime: "OYNAMA SÜRESİ:",
+                    contrib: "KATKI / DENEYİM / ANTRENMAN SAATLERİ:"
+                },
+                roles: [
+                    { name: "ENTRY FRAGGER", desc: "Bölgeye ilk giren, rakip savunmasını yaran ve takımına alan açan agresif oyuncu." },
+                    { name: "RIFLER", desc: "Tüfeklerle yüksek isabet sağlayan, çatışmalarda ve pozisyon almada dengeli ana oyuncu." },
+                    { name: "STAR RIFLER", desc: "Takımın ana skor yükünü çeken, birebir düellolarda ve kritik anlarda fark yaratan oyuncu." },
+                    { name: "IGL", desc: "Oyun içi lider; taktikleri belirleyen, raundları yöneten ve takım koordinasyonunu sağlayan beyin." },
+                    { name: "AWPER", desc: "Keskin nişancı tüfeğiyle uzun mesafeleri kilitleyen ve ilk skoru almada uzman oyuncu." },
+                    { name: "ROTATOR", desc: "Haritada hızlı yer değiştirerek saldırı altındaki bölgelere anında yardıma giden oyuncu." },
+                    { name: "SUPPORT", desc: "Sis, flaş ve molotof kullanarak takım arkadaşlarını besleyen, görev odaklı destek oyuncusu." },
+                    { name: "ANCHOR", desc: "Savunmada bir bölgeyi tek başına tutan, rakibin girişini yavaşlatan soğukkanlı oyuncu." },
+                    { name: "SECONDARY AWPER", desc: "Ana AWPer'a destek veren, çift keskin nişancı taktiklerinde ikinci nişancı olarak oynayan oyuncu." }
+                ]
+            },
+            en: {
+                heroBadge: "RE STRIKE • FIRST TURKISH ESPORTS TEAM",
+                heroStatement: "We are proud to be the <strong>first Turkish esports organization in Re Strike</strong>. Built on discipline, precision, and championship ambition.",
+                teamNotice: "<strong>NOTICE:</strong> Your stats and role choice will be reviewed and you may join either <strong>AURORA GAMING ELITE</strong> or <strong>AURORA GAMING ACADEMY</strong>.",
+                profileTitle: "CONTACT & PROFILE",
+                statsTitle: "PLAYER STATISTICS",
+                contribTitle: "WHAT CAN YOU BRING TO THE TEAM?",
+                rolesTitle: "ROLE SELECTION (CHOOSE 1)",
+                submitBtn: "SUBMIT APPLICATION",
+                hourSuffix: "hrs",
+                kdHint: "K/D is calculated automatically from kills and deaths; you can edit it manually.",
+                tgInfoText: "For detailed questions and inquiries, reach out via Telegram:",
+                labels: {
+                    contact: "EMAIL OR TELEGRAM:",
+                    age: "AGE:",
+                    country: "COUNTRY / REGION:",
+                    id: "ID:",
+                    kills: "KILLS:",
+                    deaths: "DEATHS:",
+                    kd: "KD (AUTO):",
+                    assists: "ASSISTS:",
+                    winrate: "WIN RATE:",
+                    matches: "MATCHES PLAYED:",
+                    playtime: "PLAYTIME:",
+                    contrib: "CONTRIBUTION / EXPERIENCE / SCHEDULE:"
+                },
+                roles: [
+                    { name: "ENTRY FRAGGER", desc: "First player into the site who breaks enemy defenses and creates space for the team." },
+                    { name: "RIFLER", desc: "Core versatile player specializing in rifles, solid aim, and reliable positioning." },
+                    { name: "STAR RIFLER", desc: "Main firepower of the team, expected to win duels and carry high-impact rounds." },
+                    { name: "IGL", desc: "In-Game Leader who calls strategies, manages economy, and directs team coordination." },
+                    { name: "AWPER", desc: "Primary sniper locking down long angles and securing crucial opening picks." },
+                    { name: "ROTATOR", desc: "Fast-moving defender who quickly shifts across the map to reinforce pressured sites." },
+                    { name: "SUPPORT", desc: "Utility-focused player setting up teammates with flashes, smokes, and trade kills." },
+                    { name: "ANCHOR", desc: "Calm site holder who defends an area solo and delays enemy pushes." },
+                    { name: "SECONDARY AWPER", desc: "Backup sniper who steps in for double-AWP setups when the economy allows." }
+                ]
+            },
+            ru: {
+                heroBadge: "RE STRIKE • ПЕРВАЯ ТУРЕЦКАЯ КИБЕРСПОРТИВНАЯ КОМАНДА",
+                heroStatement: "Мы гордимся тем, что являемся <strong>первой турецкой киберспортивной командой в Re Strike</strong>. Дисциплина, характер и стремление к вершине.",
+                teamNotice: "<strong>ВНИМАНИЕ:</strong> Ваша статистика и роль будут оценены, после чего вы сможете попасть в <strong>AURORA GAMING ELITE</strong> или <strong>AURORA GAMING ACADEMY</strong>.",
+                profileTitle: "КОНТАКТЫ И ПРОФИЛЬ",
+                statsTitle: "СТАТИСТИКА ИГРОКА",
+                contribTitle: "ЧТО ВЫ МОЖЕТЕ ДАТЬ КОМАНДЕ?",
+                rolesTitle: "ВЫБОР РОЛИ (ВЫБЕРИТЕ 1)",
+                submitBtn: "ОТПРАВИТЬ ЗАЯВКУ",
+                hourSuffix: "ч",
+                kdHint: "K/D рассчитывается автоматически по убийствам и смертям; можно изменить вручную.",
+                tgInfoText: "По подробным вопросам и для связи пишите в Telegram:",
+                labels: {
+                    contact: "EMAIL ИЛИ TELEGRAM:",
+                    age: "ВОЗРАСТ:",
+                    country: "СТРАНА / РЕГИОН:",
+                    id: "ID:",
+                    kills: "УБИЙСТВА:",
+                    deaths: "СМЕРТИ:",
+                    kd: "KD (АВТО):",
+                    assists: "АССИСТЫ:",
+                    winrate: "ПРОЦЕНТ ПОБЕД:",
+                    matches: "СЫГРАНО МАТЧЕЙ:",
+                    playtime: "ВРЕМЯ В ИГРЕ:",
+                    contrib: "ВКЛАД / ОПЫТ / ПРАЙМ-ТАЙМ:"
+                },
+                roles: [
+                    { name: "ENTRY FRAGGER", desc: "Первым заходит на точку, вскрывает защиту врага и создает пространство для команды." },
+                    { name: "RIFLER", desc: "Универсальный основной игрок со штурмовыми винтовками и стабильной стрельбой." },
+                    { name: "STAR RIFLER", desc: "Главная ударная сила команды, решающая исход важных дуэлей и раундов." },
+                    { name: "IGL", desc: "Внутриигровой лидер (капитан), который придумывает тактики и координирует команду." },
+                    { name: "AWPER", desc: "Основной снайпер, контролирующий дальние позиции и делающий первые фраги." },
+                    { name: "ROTATOR", desc: "Мобильный игрок защиты, быстро перемещающийся для помощи на атакуемые точки." },
+                    { name: "SUPPORT", desc: "Игрок поддержки, помогающий команде гранатами (флешки, дымы) и разменами." },
+                    { name: "ANCHOR", desc: "Опорник, хладнокровно удерживающий точку в одиночку и сдерживающий выход врага." },
+                    { name: "SECONDARY AWPER", desc: "Второй снайпер, подключающийся при тактике игры с двумя снайперскими винтовками." }
+                ]
+            }
+        };
+
+        function onlyNumbers(input, maxLen) {
+            input.value = input.value.replace(/[^0-9]/g, "").slice(0, maxLen);
+        }
+
+        function onlyDecimal(input) {
+            let val = input.value.replace(/[^0-9.]/g, "");
+            const parts = val.split(".");
+            if (parts.length > 2) val = parts[0] + "." + parts.slice(1).join("");
+            input.value = val.slice(0, 5);
+        }
+
+        function limitPercent(input) {
+            let val = input.value.replace(/[^0-9]/g, "");
+            if (val !== "" && parseInt(val, 10) > 100) val = "100";
+            input.value = val.slice(0, 3);
+        }
+
+        function autoCalcKD() {
+            const kills = parseFloat(document.getElementById("kills").value);
+            const deaths = parseFloat(document.getElementById("deaths").value);
+            if (!isNaN(kills) && !isNaN(deaths) && deaths > 0) {
+                document.getElementById("kd").value = (kills / deaths).toFixed(2);
+            }
+        }
+
+        function renderRoles(lang) {
+            const container = document.getElementById("rolesContainer");
+            const selected = document.querySelector(".role-radio:checked");
+            const selectedVal = selected ? selected.value : null;
+            container.innerHTML = "";
+
+            translations[lang].roles.forEach((role, index) => {
+                const isChecked = selectedVal === role.name ? "checked" : "";
+                const isRequired = index === 0 ? "required" : "";
+                const label = document.createElement("label");
+                label.className = "role-item";
+                label.innerHTML = `
+                    <div class="role-info">
+                        <div class="role-name">${role.name}</div>
+                        <div class="role-desc">${role.desc}</div>
+                    </div>
+                    <input type="radio" name="Seçilen Rol" class="role-radio" value="${role.name}" ${isChecked} ${isRequired}>
+                `;
+                container.appendChild(label);
+            });
+        }
+
+        function setLanguage(lang, btn) {
+            document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById("hiddenLang").value = lang.toUpperCase();
+
+            const t = translations[lang];
+            document.getElementById("heroBadge").textContent = t.heroBadge;
+            document.getElementById("heroStatement").innerHTML = t.heroStatement;
+            document.getElementById("teamNotice").innerHTML = t.teamNotice;
+            document.getElementById("profileTitle").textContent = t.profileTitle;
+            document.getElementById("statsTitle").textContent = t.statsTitle;
+            document.getElementById("contribTitle").textContent = t.contribTitle;
+            document.getElementById("rolesTitle").textContent = t.rolesTitle;
+            document.getElementById("submitBtn").textContent = t.submitBtn;
+            document.getElementById("hourSuffix").textContent = t.hourSuffix;
+            document.getElementById("kdHint").textContent = t.kdHint;
+            document.getElementById("tgInfoText").textContent = t.tgInfoText;
+
+            Object.keys(t.labels).forEach(key => {
+                document.getElementById("lbl_" + key).textContent = t.labels[key];
+            });
+
+            renderRoles(lang);
+        }
+
+        renderRoles("tr");
+    </script>
+</body>
+</html>
